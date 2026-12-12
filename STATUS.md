@@ -50,10 +50,10 @@ See README.md for the complete usage and tool reference.
 
 Performed on December 12, 2026:
 
-- `python3 -m pytest -q`: 23 passed.
-- `pytest -q`: 23 passed.
+- `python3 -m pytest -q`: 26 passed.
+- `pytest -q`: 26 passed.
 - `ruff check .`: all checks passed.
-- `ruff format --check` during development: files formatted.
+- `ruff format --check .`: all files formatted.
 - `mypy shoebox_records --ignore-missing-imports`: success, no issues in 4 source files.
 - `python3 -m compileall -q shoebox_records`: completed successfully.
 - `python3 -m pip wheel . --no-deps --no-build-isolation`: built `shoebox_records_mcp-0.1.0-py3-none-any.whl` successfully.

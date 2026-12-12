@@ -28,6 +28,7 @@ Values are personal tracking numbers only. This project does **not** appraise re
 - Python 3.10 or newer
 - An MCP client, such as Claude Desktop or another client that supports local stdio servers
 - No network connection is needed after the Python dependencies are installed
+- No account, API key, or online service is needed
 
 ## Install
 
@@ -100,6 +101,8 @@ If you installed the package globally, you can use the console script instead:
 ```
 
 Restart the MCP client after changing its configuration.
+
+If you are new to MCP, the flow is: install this package, pick or create a folder for your JSON record files, add the configuration above to your MCP client, restart the client, then ask it to add or find records. The server itself waits on standard input/output and does not print a welcome message.
 
 ### 3. Use it in plain language
 
@@ -175,7 +178,11 @@ A release can have only one active loan at a time. Start a loan with `loan_recor
 - `loans.json`
 - An export timestamp and format version
 
-With no path, the file goes to `exports/vinyl-export-<UTC timestamp>.json` inside the records directory. Relative paths are resolved inside the records directory. Existing files are never overwritten. The tool refuses to overwrite so a mistaken export cannot erase an earlier backup.
+With no path, the file goes to `exports/vinyl-export-<UTC timestamp>.json` inside the records directory. Relative paths are resolved inside the records directory. All export paths must stay inside that directory, and existing files are never overwritten. The tool refuses to overwrite so a mistaken export cannot erase an earlier backup.
+
+## Values are not appraisals
+
+This server stores only numbers you enter. It never looks up record prices, never estimates market value, and never offers buying or selling advice. Use it to track what you paid or what you want to pay, not to decide what a record is worth.
 
 ## Data directory
 
@@ -217,6 +224,7 @@ They define required fields, id patterns, valid grades, year bounds, loan dates,
 - No network calls, telemetry, analytics, accounts, or API keys.
 - No personal data is bundled with the project.
 - Data is stored only in the configured local folder.
+- Export files are written only inside that folder.
 - The server is stdio-only. It does not open an HTTP port.
 - Values are collector-entered numbers and are not appraisals.
 - The project does not give appraisal, insurance, tax, or medical advice.

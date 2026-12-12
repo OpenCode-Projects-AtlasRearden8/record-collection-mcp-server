@@ -284,6 +284,11 @@ def test_export_writes_portable_snapshot_and_refuses_overwrite(store: Store) -> 
     )
 
 
+def test_export_refuses_path_outside_records_dir(store: Store) -> None:
+    with pytest.raises(StoreError, match="inside the records directory"):
+        store.export_json("../escape.json")
+
+
 def test_corrupt_json_is_reported_clearly(store: Store) -> None:
     store.collection_path.parent.mkdir(parents=True)
     store.collection_path.write_text("{not json", encoding="utf-8")

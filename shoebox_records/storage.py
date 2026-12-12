@@ -551,7 +551,7 @@ class Store:
                 if isinstance(item, dict)
             }
             loans = self._read_document(self.loans_path, "loans")["loans"]
-            selected = []
+            selected: list[dict[str, Any]] = []
             today = date.today()
             for loan in loans:
                 if not isinstance(loan, dict):
@@ -567,11 +567,13 @@ class Store:
                 release = releases.get(loan.get("release_id"))
                 enriched["release"] = _release_summary(release) if release else None
                 due = loan.get("due_date")
-                enriched["overdue"] = bool(
-                    not returned
-                    and isinstance(due, str)
-                    and date.fromisoformat(due) < today
-                )
+                overdue = False
+                if not returned and isinstance(due, str):
+                    try:
+                        overdue = date.fromisoformat(due) < today
+                    except ValueError:
+                        overdue = False
+                enriched["overdue"] = overdue
                 selected.append(enriched)
             selected.sort(
                 key=lambda loan: str(loan.get("loaned_at") or ""), reverse=True
@@ -592,8 +594,12 @@ class Store:
             overdue = 0
             for loan in active_loans:
                 due = loan.get("due_date")
-                if isinstance(due, str) and date.fromisoformat(due) < today:
-                    overdue += 1
+                if isinstance(due, str):
+                    try:
+                        if date.fromisoformat(due) < today:
+                            overdue += 1
+                    except ValueError:
+                        pass
 
             genres: dict[str, int] = {}
             conditions = {grade: 0 for grade in CONDITION_GRADES}
@@ -637,6 +643,12 @@ class Store:
                 if not path.is_absolute():
                     path = self.data_dir / path
                 path = path.resolve()
+                try:
+                    path.relative_to(self.data_dir)
+                except ValueError as exc:
+                    raise StoreError(
+                        "Output path must be inside the records directory."
+                    ) from exc
                 if path.exists():
                     raise StoreError(f"Refusing to overwrite existing file {path}.")
             snapshot = {
