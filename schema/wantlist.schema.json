@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shoebox Records want list",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "items"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/want"
+      }
+    }
+  },
+  "$defs": {
+    "want": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "artist",
+        "title",
+        "year",
+        "pressing",
+        "genre",
+        "notes",
+        "added_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^want_[0-9a-f]{12}$"
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "year": {
+          "type": ["integer", "null"],
+          "minimum": 1877,
+          "maximum": 2100
+        },
+        "pressing": {
+          "type": ["string", "null"],
+          "maxLength": 300
+        },
+        "genre": {
+          "type": ["string", "null"],
+          "maxLength": 300
+        },
+        "notes": {
+          "type": ["string", "null"],
+          "maxLength": 4000
+        },
+        "added_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

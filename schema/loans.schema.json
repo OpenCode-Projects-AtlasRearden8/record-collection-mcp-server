@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shoebox Records loans",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "loans"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "loans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/loan"
+      }
+    }
+  },
+  "$defs": {
+    "loan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "release_id",
+        "borrower",
+        "loaned_at",
+        "due_date",
+        "returned_at",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^loan_[0-9a-f]{12}$"
+        },
+        "release_id": {
+          "type": "string",
+          "pattern": "^rel_[0-9a-f]{12}$"
+        },
+        "borrower": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "loaned_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "due_date": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "returned_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": ["string", "null"],
+          "maxLength": 4000
+        }
+      }
+    }
+  }
+}
